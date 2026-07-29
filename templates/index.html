@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Retail Demand Forecasting</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ===================================== -->
+    <!-- Project Header -->
+    <!-- ===================================== -->
+
+    <div class="header">
+
+        <h1>📈 AI-Based Retail Demand Forecasting</h1>
+
+        <p class="subtitle">
+            Predict Future Retail Sales Using Machine Learning
+        </p>
+
+        <div class="tech-stack">
+
+            <span>Python</span>
+
+            <span>Flask</span>
+
+            <span>XGBoost</span>
+
+            <span>Pandas</span>
+
+            <span>Scikit-Learn</span>
+
+        </div>
+
+    </div>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-grid">
+
+            <!-- ============================= -->
+            <!-- Store -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Store</label>
+
+                <select name="Store" required>
+
+    <option value="">Select Store</option>
+
+    {% for store in stores %}
+
+    <option value="{{ store }}">
+
+        {{ store }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Product -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Product</label>
+
+                <select name="Product" required>
+
+    <option value="">Select Product</option>
+
+    {% for product in products %}
+
+    <option value="{{ product }}">
+
+        {{ product }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Units Sold -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Units Sold</label>
+
+                <input type="number"
+                       name="Units Sold"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Price -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Price</label>
+
+                <input type="number"
+                       step="0.01"
+                       name="Price"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Discount -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Discount</label>
+
+                <input type="number"
+                       step="0.01"
+                       min="0"
+                       max="0.30"
+                       name="Discount"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Promotion -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Promotion</label>
+
+                <select name="Promotion" required>
+
+    <option value="">Select Promotion</option>
+
+    {% for promotion in promotions %}
+
+    <option value="{{ promotion }}">
+
+        {{ promotion }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+
+            </div>
+                        
+            <!-- ============================= -->
+            <!-- Stock -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Stock</label>
+
+                <input type="number"
+                       name="Stock"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Inventory -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Inventory</label>
+
+                <input type="number"
+                       name="Inventory"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Temperature -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Temperature (°C)</label>
+
+                <input type="number"
+                       step="0.1"
+                       name="Temperature"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Rainfall -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Rainfall (mm)</label>
+
+                <input type="number"
+                       step="0.1"
+                       name="Rainfall"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Holiday Name -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Holiday Name</label>
+
+               <select name="Holiday_Name" required>
+
+    <option value="">Select Holiday</option>
+
+    {% for holiday in holidays %}
+
+    <option value="{{ holiday }}">
+
+        {{ holiday }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+            </div>
+
+            <!-- ============================= -->
+            <!-- Is Holiday -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Is Holiday</label>
+
+                <select name="Is_Holiday" required>
+
+                    <option value="0">No</option>
+
+                    <option value="1">Yes</option>
+
+                </select>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Day Of Week -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Day Of Week</label>
+
+                <select name="Day_Of_Week" required>
+
+    <option value="">Select Day</option>
+
+    {% for day in weekdays %}
+
+    <option value="{{ day }}">
+
+        {{ day }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Month -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Month</label>
+
+                <input type="number"
+                       min="1"
+                       max="12"
+                       name="Month"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Month Name -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Month Name</label>
+
+                <select name="Month_Name" required>
+
+    <option value="">Select Month</option>
+
+    {% for month in months %}
+
+    <option value="{{ month }}">
+
+        {{ month }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Quarter -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Quarter</label>
+
+                <select name="Quarter" required>
+
+                    <option value="1">1</option>
+
+                    <option value="2">2</option>
+
+                    <option value="3">3</option>
+
+                    <option value="4">4</option>
+
+                </select>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Year -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Year</label>
+
+                <select name="Year" required>
+
+                    <option>2024</option>
+
+                    <option>2025</option>
+
+                    <option>2026</option>
+
+                </select>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Weekend -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Weekend</label>
+
+                <select name="Weekend" required>
+
+                    <option value="0">No</option>
+
+                    <option value="1">Yes</option>
+
+                </select>
+
+            </div>
+                        
+            <!-- ============================= -->
+            <!-- Search Interest -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Search Interest</label>
+
+                <input type="number"
+                       min="0"
+                       max="100"
+                       name="Search_Interest"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Is Festival -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Is Festival</label>
+
+                <select name="Is_Festival" required>
+
+    <option value="">Select</option>
+
+    {% for value in isfestivals %}
+
+    <option value="{{ value }}">
+
+        {{ value }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Festival Name -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Festival Name</label>
+
+                <select name="Festival_Name" required>
+
+    <option value="">Select Festival</option>
+
+    {% for festival in festivals %}
+
+    <option value="{{ festival }}">
+
+        {{ festival }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Day -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Day</label>
+
+                <input type="number"
+                       min="1"
+                       max="31"
+                       name="Day"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Week -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Week</label>
+
+                <input type="number"
+                       min="1"
+                       max="53"
+                       name="Week"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Day Of Year -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Day Of Year</label>
+
+                <input type="number"
+                       min="1"
+                       max="366"
+                       name="DayOfYear"
+                       required>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Is Month Start -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Is Month Start</label>
+
+                <select name="IsMonthStart" required>
+
+                    <option value="0">No</option>
+
+                    <option value="1">Yes</option>
+
+                </select>
+
+            </div>
+
+            <!-- ============================= -->
+            <!-- Is Month End -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>Is Month End</label>
+
+                <select name="IsMonthEnd" required>
+
+                    <option value="0">No</option>
+
+                    <option value="1">Yes</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <button type="submit">
+
+            Predict Sales
+
+        </button>
+
+    </form>
+
+    {% if prediction_text %}
+
+<div class="prediction-card">
+
+    <h2>Prediction Result</h2>
+
+    <div class="prediction-value">
+
+        {{ prediction_text }}
+
+    </div>
+
+    <hr>
+
+    <div class="model-info">
+
+        <p><strong>Best Model</strong></p>
+
+        <p>XGBoost Regressor</p>
+
+        <br>
+
+        <p><strong>Model Accuracy (R² Score)</strong></p>
+
+        <p>99.98%</p>
+
+    </div>
+
+    <br>
+
+    <a href="/" class="predict-again">
+
+        🔄 Predict Again
+
+    </a>
+
+</div>
+
+{% endif %}
+
+    <!-- ===================================== -->
+    <!-- Footer -->
+    <!-- ===================================== -->
+
+    <footer class="footer">
+
+        <h3>Developed by</h3>
+
+        <p><strong>Rutuja A</strong></p>
+
+        <p>Machine Learning | Flask | XGBoost</p>
+
+        <p>© 2026 AI-Based Retail Demand Forecasting</p>
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>
+
+

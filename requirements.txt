@@ -1,0 +1,30 @@
+# ==========================================
+# Demand Forecasting Project Requirements
+# ==========================================
+
+# Data Processing
+pandas
+numpy
+
+# API Requests
+requests
+
+# Google Trends
+pytrends
+
+# Holiday Calendar
+holidays
+
+# Data Visualization
+matplotlib
+seaborn
+
+# Machine Learning
+scikit-learn
+xgboost
+
+# Model Saving
+joblib
+
+# Web API
+flask
